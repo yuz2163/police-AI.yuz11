@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내가 만든 AI 3종</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --fg:#fff;--blue:#3d5afe;--pink:#ff3d71;--yellow:#ffd60a;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#000;color:var(--fg);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.65;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.12;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.display{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400}
+.mq{background:var(--yellow);color:#000;overflow:hidden;white-space:nowrap;border-bottom:3px solid #fff;padding:8px 0}
+.mq div{display:inline-block;padding-left:0;font-size:clamp(15px,2.4vw,20px);font-weight:700}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.hero{position:relative;padding:64px 0 72px;min-height:82vh;display:flex;flex-direction:column;justify-content:center}
+.hero h1{margin:0;font-size:clamp(64px,19vw,220px);line-height:.92;letter-spacing:-.03em;position:relative;z-index:2}
+.hero h1 .o{color:transparent;-webkit-text-stroke:3px #fff}
+.hero p{max-width:28em;color:#d0d0d0;font-size:clamp(16px,2.4vw,20px);margin:32px 0 0;position:relative;z-index:2}
+.s{position:absolute;z-index:1;mix-blend-mode:screen}
+.s.c{width:clamp(110px,28vw,300px);aspect-ratio:1;border-radius:50%;background:var(--blue);right:-2%;top:6%}
+.s.q{width:clamp(80px,18vw,190px);aspect-ratio:1;background:var(--pink);right:22%;bottom:8%;transform:rotate(18deg)}
+.s.h{width:clamp(120px,26vw,280px);height:clamp(60px,13vw,140px);background:var(--yellow);border-radius:999px 999px 0 0;right:-1%;bottom:28%}
+.s.o{width:clamp(50px,9vw,100px);aspect-ratio:1;border-radius:50%;border:6px solid #fff;right:40%;top:10%;mix-blend-mode:normal}
+.sticker{position:absolute;z-index:3;background:#fff;color:#000;font-weight:700;padding:6px 16px;border-radius:999px;transform:rotate(-8deg);font-size:clamp(13px,2vw,17px);right:6%;top:46%;box-shadow:4px 4px 0 var(--pink)}
+.list{padding:24px 0 72px;display:grid;gap:56px}
+.card{position:relative;padding:clamp(32px,6vw,64px);color:#000;box-shadow:12px 12px 0 #fff}
+.card h2{margin:0 0 18px;font-size:clamp(38px,8vw,92px);line-height:1.05;letter-spacing:-.02em}
+.card p{margin:0;max-width:30em;font-size:clamp(16px,2.2vw,20px);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-size:14px;font-weight:700;padding:3px 14px;border-radius:999px;border:2px solid #000;background:rgba(255,255,255,.55)}
+.p1{background:var(--blue);color:#fff;border-radius:999px;transform:rotate(-1.6deg);padding-left:clamp(40px,9vw,120px);padding-right:clamp(40px,9vw,120px)}
+.p1 .tags span{border-color:#fff;background:transparent;color:#fff}
+.p2{background:var(--pink);transform:rotate(1.2deg);margin-left:clamp(0px,6vw,80px)}
+.p3{background:var(--yellow);border-radius:clamp(80px,16vw,200px) clamp(80px,16vw,200px) 0 0;transform:rotate(-1deg);margin-right:clamp(0px,6vw,80px);padding-top:clamp(48px,9vw,110px)}
+.big{overflow:hidden;white-space:nowrap;border-top:3px solid #fff;border-bottom:3px solid #fff;padding:10px 0;margin-bottom:56px}
+.big div{display:inline-block;font-size:clamp(40px,9vw,96px);line-height:1.1;color:transparent;-webkit-text-stroke:2px #fff}
+footer{padding:0 0 56px;color:#b8b8b8;font-size:14px}
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  .hero{min-height:74vh;padding-top:44px}
+  .hero h1 .o{-webkit-text-stroke:2px #fff}
+  .s.o{display:none}
+  .sticker{top:auto;bottom:4%;right:auto;left:0}
+  .card{box-shadow:8px 8px 0 #fff}
+  .p1{border-radius:72px;padding-left:32px;padding-right:32px}
+  .p2{margin-left:0}.p3{margin-right:0;border-radius:72px 72px 0 0;padding-top:48px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .mq div,.big div{animation:mv 22s linear infinite}
+  .big div{animation-duration:30s;animation-direction:reverse}
+  @keyframes mv{to{transform:translateX(-50%)}}
+  .s.c,.s.q{animation:fl 6s ease-in-out infinite alternate}
+  .s.q{animation-delay:-3s}
+  @keyframes fl{to{translate:0 -16px}}
+}
+</style>
+</head>
+<body>
+<div class="mq" aria-hidden="true"><div>외국인 기초질서 단속 ✦ 보이스피싱 셀프 자가진단 ✦ 생활민원 안내 ✦ 외국인 기초질서 단속 ✦ 보이스피싱 셀프 자가진단 ✦ 생활민원 안내 ✦ 외국인 기초질서 단속 ✦ 보이스피싱 셀프 자가진단 ✦ 생활민원 안내 ✦ 외국인 기초질서 단속 ✦ 보이스피싱 셀프 자가진단 ✦ 생활민원 안내 ✦ </div></div>
+<main class="wrap">
+  <section class="hero">
+    <div class="s c"></div><div class="s q"></div><div class="s h"></div><div class="s o"></div>
+    <h1 class="display">AI로<br><span class="o">일상을</span><br>지키다</h1>
+    <div class="sticker">POLICE AI 3종</div>
+    <p>단속부터 진단, 민원까지. 필요한 순간에 바로 꺼내 쓰는 AI.</p>
+  </section>
+
+  <section class="list">
+    <article class="card p1">
+      <h2 class="display">외국인 기초질서<br>단속 프로그램</h2>
+      <p>현장에서 마주치는 기초질서 위반 유형과 안내 내용을 AI가 빠르게 정리해, 단속과 안내를 일관되게 돕습니다.</p>
+      <div class="tags"><span>안내챗봇</span><span>범칙금표</span><span>납부방법</span><span>은행 및 ATM</span><span>기타안내</span></div>
+    </article>
+    <article class="card p2">
+      <h2 class="display">보이스피싱<br>셀프 자가진단</h2>
+      <p>몇 가지 질문에 답하면 지금 겪고 있는 상황이 보이스피싱 수법에 가까운지 AI가 스스로 점검하도록 도와줍니다.</p>
+      <div class="tags"><span>피싱확인하기</span><span>피싱수법</span><span>피해예방법</span></div>
+    </article>
+    <article class="card p3">
+      <h2 class="display">생활민원<br>안내 시스템</h2>
+      <p>어디에 어떻게 문의해야 할지 막막한 생활민원을, 상황에 맞는 절차와 담당 창구로 AI가 안내합니다.</p>
+      <div class="tags"><span>교통민원</span><span>생활민원</span><span>분쟁 및 상담</span></div>
+    </article>
+  </section>
+</main>
+<div class="big display" aria-hidden="true"><div>AI로 일상을 지키다 ✦ AI로 일상을 지키다 ✦ AI로 일상을 지키다 ✦ AI로 일상을 지키다 ✦ AI로 일상을 지키다 ✦ AI로 일상을 지키다 ✦ </div></div>
+<footer><div class="wrap">직접 만든 AI 프로그램 모음</div></footer>
+</body>
+</html>
